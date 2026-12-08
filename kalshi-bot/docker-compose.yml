@@ -1,0 +1,13 @@
+services:
+  kalshi-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      KALSHI_PRIVATE_KEY_PATH: /run/secrets/kalshi_key
+    volumes:
+      - ./data:/app/data
+      - ${KALSHI_KEY_FILE:-./kalshi.pem}:/run/secrets/kalshi_key:ro
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }

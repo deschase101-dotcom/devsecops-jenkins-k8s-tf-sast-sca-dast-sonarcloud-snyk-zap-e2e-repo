@@ -1,0 +1,80 @@
+# kubectl create namespace kalshi-bot
+# kubectl -n kalshi-bot create secret generic kalshi-api \
+#   --from-literal=KALSHI_API_KEY_ID=<key id> --from-file=kalshi.pem=./kalshi.pem
+# kubectl -n kalshi-bot apply -f deploy/k8s/kalshi-bot.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kalshi-bot-config
+  namespace: kalshi-bot
+data:
+  KALSHI_ENV: "demo"
+  BOT_MODE: "paper"
+  BOT_CONFIRM_LIVE: "no"
+  POLL_SECONDS: "300"
+  MIN_EDGE: "0.06"
+  KELLY_FRACTION: "0.15"
+  PAPER_BANKROLL: "100"
+  MAX_ORDER_DOLLARS: "5"
+  MAX_EVENT_EXPOSURE_DOLLARS: "10"
+  MAX_TOTAL_EXPOSURE_DOLLARS: "50"
+  DAILY_LOSS_LIMIT_DOLLARS: "25"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: kalshi-bot-data
+  namespace: kalshi-bot
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kalshi-bot
+  namespace: kalshi-bot
+spec:
+  replicas: 1                 # never run two copies against one account
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: { app: kalshi-bot }
+  template:
+    metadata:
+      labels: { app: kalshi-bot }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+      containers:
+        - name: bot
+          image: kalshi-bot:latest   # docker build -t kalshi-bot:latest kalshi-bot/
+          imagePullPolicy: IfNotPresent
+          args: ["run"]
+          envFrom:
+            - configMapRef: { name: kalshi-bot-config }
+          env:
+            - name: KALSHI_API_KEY_ID
+              valueFrom:
+                secretKeyRef: { name: kalshi-api, key: KALSHI_API_KEY_ID, optional: true }
+            - name: KALSHI_PRIVATE_KEY_PATH
+              value: /secrets/kalshi.pem
+          volumeMounts:
+            - { name: data, mountPath: /app/data }
+            - { name: key, mountPath: /secrets, readOnly: true }
+          resources:
+            requests: { cpu: 25m, memory: 64Mi }
+            limits: { cpu: 250m, memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: kalshi-bot-data }
+        - name: key
+          secret: { secretName: kalshi-api, optional: true, items: [{ key: kalshi.pem, path: kalshi.pem }] }
