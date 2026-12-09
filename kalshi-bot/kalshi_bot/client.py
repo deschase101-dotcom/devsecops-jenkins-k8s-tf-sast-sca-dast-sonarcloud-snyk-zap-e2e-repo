@@ -89,6 +89,7 @@ class KalshiClient:
         self.max_retries = max_retries
         self._lock = threading.Lock()
         self._last_call = 0.0
+        self.cancel = threading.Event()  # set by the bot on shutdown: abandon retries at once
 
     @property
     def authenticated(self) -> bool:
@@ -118,6 +119,8 @@ class KalshiClient:
         params = {k: v for k, v in (params or {}).items() if v is not None}
         url = self.base_url + endpoint
         for attempt in range(self.max_retries + 1):
+            if self.cancel.is_set():
+                raise KalshiError(0, "cancelled: bot is stopping")
             self._throttle()
             headers = self._auth_headers(method, endpoint) if (auth or self.authenticated) else {}
             try:
@@ -143,16 +146,15 @@ class KalshiClient:
             return resp.json()
         raise KalshiError(0, "retries exhausted")  # pragma: no cover
 
-    @staticmethod
-    def _backoff(attempt: int, why: str, retry_after: str | None = None) -> None:
+    def _backoff(self, attempt: int, why: str, retry_after: str | None = None) -> None:
         delay = min(30.0, (2 ** attempt) * 0.5 + random.random() * 0.5)
         if retry_after:
             try:
                 delay = max(delay, float(retry_after))
             except ValueError:
                 pass
-        log.warning("Kalshi request failed (%s); retrying in %.1fs", why, delay)
-        time.sleep(delay)
+        log.warning("Kalshi request failed (%s); retrying in %.1fs", why[:200], delay)
+        self.cancel.wait(delay)
 
     # --------------------------------------------------------------- market
     def exchange_status(self) -> dict:

@@ -89,6 +89,7 @@ class Config:
     min_cash_cents: int = 5_00
 
     data_dir: str = "data"
+    dashboard_port: int = 8765
     kill_switch_file: str = "data/STOP"
 
     @property
@@ -139,6 +140,7 @@ class Config:
             daily_loss_limit_cents=_dollars_to_cents("DAILY_LOSS_LIMIT_DOLLARS", 25),
             min_cash_cents=_dollars_to_cents("MIN_CASH_DOLLARS", 5),
             data_dir=data_dir,
+            dashboard_port=_i("DASHBOARD_PORT", 8765),
             kill_switch_file=_env("KILL_SWITCH_FILE", str(Path(data_dir) / "STOP")),
         )
 

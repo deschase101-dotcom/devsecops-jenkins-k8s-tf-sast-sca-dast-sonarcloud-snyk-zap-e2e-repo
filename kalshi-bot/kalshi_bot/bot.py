@@ -1,6 +1,7 @@
 """The 24/7 loop: settle -> refresh predictions -> scan -> risk check -> trade -> snapshot."""
 from __future__ import annotations
 
+import json
 import logging
 import signal
 import threading
@@ -42,8 +43,11 @@ class Bot:
         self._stop = threading.Event()
 
     def stop(self, *_):
-        log.info("stop requested; finishing current tick")
+        log.info("stop requested")
         self._stop.set()
+        cancel = getattr(self.client, "cancel", None)
+        if cancel is not None:
+            cancel.set()
 
     def state(self) -> RiskState:
         return RiskState(self.broker.cash_cents(), self.ledger.open_exposure_by_event(),
@@ -67,6 +71,7 @@ class Bot:
         bankroll = st.cash_cents + st.total_exposure
         proposals, stats = self.strategy.scan(games, self.ledger.traded_events(), bankroll)
         summary |= stats | {"games": len(games)}
+        self.ledger.set("last_scan", json.dumps(summary | {"ts": now_iso()}))
         log.info("scan: %d upcoming games, %d Kalshi events, %d matched, %d with edge, %d tradeable",
                  len(games), stats["events"], stats["matched"], stats["candidates"], stats["proposals"])
 
@@ -99,8 +104,12 @@ class Bot:
         return summary | {"cash": st.cash_cents, "exposure": st.total_exposure}
 
     def run_forever(self) -> None:
-        signal.signal(signal.SIGTERM, self.stop)
-        signal.signal(signal.SIGINT, self.stop)
+        for sig in (signal.SIGTERM, signal.SIGINT, getattr(signal, "SIGBREAK", None)):
+            if sig is not None:
+                try:
+                    signal.signal(sig, self.stop)
+                except (ValueError, OSError):
+                    pass
         log.info("bot started: mode=%s env=%s poll=%ss db=%s", self.cfg.mode, self.cfg.env,
                  self.cfg.poll_seconds, self.cfg.db_path)
         failures = 0

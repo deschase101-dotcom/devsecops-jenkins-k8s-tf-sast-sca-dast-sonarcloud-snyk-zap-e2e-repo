@@ -238,3 +238,23 @@ def test_dotenv_inline_comments(tmp_path, monkeypatch):
     import os
     assert os.environ["MIN_EDGE"] == "0.06" and os.environ["KALSHI_ENV"] == "prod"
     assert os.environ["Q"] == "a # b" and os.environ["EMPTY"] == ""
+
+
+def test_dashboard_renders(tmp_path):
+    from kalshi_bot.dashboard import render, start_server
+    import urllib.request
+    src = tmp_path / "pred.json"
+    src.write_text(json.dumps(predictions_doc()))
+    cfg = make_cfg(tmp_path, src)
+    assert "No open bets" in render(cfg)
+    bot = Bot(cfg, client=FakeKalshi(), ledger=Ledger(cfg.db_path))
+    bot.tick()
+    page = render(cfg)
+    assert "Arsenal v Chelsea" in page and "Open bets" in page and "PAPER" in page
+    server = start_server(cfg, 0)
+    try:
+        port = server.server_address[1]
+        body = urllib.request.urlopen(f"http://127.0.0.1:{port}/").read().decode()
+        assert "Arsenal v Chelsea" in body
+    finally:
+        server.shutdown()

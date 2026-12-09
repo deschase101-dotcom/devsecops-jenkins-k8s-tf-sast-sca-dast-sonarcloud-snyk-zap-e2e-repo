@@ -50,6 +50,23 @@ assumes your order would not have moved the market.
 Note: the demo exchange has its own markets and thin liquidity. For a meaningful paper test
 use `KALSHI_ENV=prod BOT_MODE=paper`.
 
+## Windows laptop: no terminal needed
+
+1. Install Python from python.org and tick **"Add python.exe to PATH"**.
+2. Download the ZIP of this branch and extract it to a short folder such as `C:\kb`.
+   Longer paths hit Windows' path-length limit.
+3. Open the `kalshi-bot` folder and double-click **`setup-windows.bat`**.
+
+Setup creates two desktop icons and starts the bot automatically when you log in:
+
+- **Kalshi Bot** starts the bot in the background, with no window, and opens the dashboard
+  at http://127.0.0.1:8765. You can close the browser tab; the bot keeps running.
+- **Stop Kalshi Bot** stops it.
+
+The dashboard shows cash, open and settled bets, profit/loss against what the model
+expected, and the activity log. It refreshes every minute. The bot pauses while the laptop
+sleeps and carries on when it wakes.
+
 ## Quick start (local)
 
 ```bash
