@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -31,7 +32,12 @@ def load_dotenv(path: str | os.PathLike = ".env") -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         k, v = line.split("=", 1)
-        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+        v = v.strip()
+        if v[:1] in ('"', "'") and v[:1] in v[1:]:
+            v = v[1:v.index(v[0], 1)]          # quoted value: keep everything inside the quotes
+        else:
+            v = re.split(r"\s+#", v, maxsplit=1)[0].strip()   # drop trailing "  # comment"
+        os.environ.setdefault(k.strip(), v)
 
 
 def _env(name: str, default: str = "") -> str:

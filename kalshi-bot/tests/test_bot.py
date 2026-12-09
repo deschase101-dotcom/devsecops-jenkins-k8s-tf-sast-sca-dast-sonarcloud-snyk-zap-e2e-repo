@@ -226,3 +226,15 @@ def test_paper_fill_respects_limit_price(tmp_path):
 def test_live_mode_requires_confirmation():
     with pytest.raises(ValueError):
         Config(mode="live", api_key_id="k", private_key_path="x").validate()
+
+
+def test_dotenv_inline_comments(tmp_path, monkeypatch):
+    from kalshi_bot.config import load_dotenv
+    f = tmp_path / ".env"
+    f.write_text('MIN_EDGE=0.06                 # model prob\nKALSHI_ENV=prod\nQ="a # b"\nEMPTY=\n')
+    for k in ("MIN_EDGE", "KALSHI_ENV", "Q", "EMPTY"):
+        monkeypatch.delenv(k, raising=False)
+    load_dotenv(f)
+    import os
+    assert os.environ["MIN_EDGE"] == "0.06" and os.environ["KALSHI_ENV"] == "prod"
+    assert os.environ["Q"] == "a # b" and os.environ["EMPTY"] == ""
