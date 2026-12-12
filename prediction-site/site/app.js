@@ -5,6 +5,16 @@
   // ------------------------------------------------------------------ i18n
   const I18N = {
     en: {
+      nav_trends: "Trends", trends: "Team trends", tr_intro: "Patterns that keep repeating this season, counted from every real result. A trend is what already happened, not a promise: a 9/10 pattern still fails 1 time in 10. Compare it with the model % and the league average, and stake small.",
+      tr_spot: "Matches where both teams' trends agree", tr_spot_sub: "Home side's home record and away side's away record point the same way (next 3 days).", tr_teams: "All teams", tr_search: "Search a team…",
+      tr_lg_avg: "league avg", tr_model: "model", tr_home_g: "home games", tr_away_g: "away games", tr_all: "all games", tr_home: "at home", tr_away: "away", tr_last10: "last 10",
+      tr_big: "Heavy defeats", tr_last: "Last games", tr_none: "No pattern strong enough yet (needs 80%+ over 6+ games).", tr_rec: "W-D-L", tr_rec2: "W-L", tr_avg: "avg for / against",
+      tr_win: "Won", tr_loss: "Lost", tr_no_loss: "Didn't lose", tr_no_win: "Didn't win", tr_o15: "Over 1.5 goals", tr_o25: "Over 2.5 goals", tr_u25: "Under 2.5 goals", tr_u35: "Under 3.5 goals", tr_u45: "Under 4.5 goals", tr_u55: "Under 5.5 goals",
+      tr_btts: "Both teams scored", tr_no_btts: "Not both teams scored", tr_scored: "Scored", tr_conceded: "Conceded", tr_no_lose3: "No 3+ goal defeat", tr_no_win3: "No 3+ goal win", tr_ht_goal: "Goal before half-time",
+      tr_o35: "Over 3.5 goals", tr_o45: "Over 4.5 goals", tr_o55: "Over 5.5 goals", tr_u65: "Under 6.5 goals", tr_u75: "Under 7.5 goals", tr_scored2: "Scored 2+", tr_scored3: "Scored 3+", tr_allowed2: "Conceded 2+", tr_allowed3: "Conceded 3+",
+      tr_no_lose2: "No 2+ goal defeat", tr_no_win2: "No 2+ goal win", tr_reg_decided: "Decided in regulation (no OT)",
+      tr_o210: "Over 210.5 points", tr_o220: "Over 220.5 points", tr_u230: "Under 230.5 points", tr_u240: "Under 240.5 points", tr_pts105: "Scored 105+", tr_pts115: "Scored 115+", tr_allowed105: "Allowed 105+", tr_allowed115: "Allowed 115+",
+      tr_no_lose10: "No 10+ point defeat", tr_no_win10: "No 10+ point win",
       nav_home: "Home", nav_today: "Matches", nav_coupons: "Coupons", nav_record: "Record", nav_tables: "Tables",
       live: "LIVE DATA & ALGORITHMS",
       hero1: "Stop guessing,", hero2: "bet with data.",
@@ -65,6 +75,16 @@
       ppg: "pts/game", lineup_adj: "lineup-adjusted from", last5: "Last 5",
     },
     fr: {
+      nav_trends: "Tendances", trends: "Tendances des équipes", tr_intro: "Les schémas qui se répètent cette saison, comptés sur tous les vrais résultats. Une tendance, c'est ce qui s'est déjà passé, pas une promesse : un 9/10 échoue encore 1 fois sur 10. Compare avec le % du modèle et la moyenne du championnat, et mise petit.",
+      tr_spot: "Matchs où les tendances des deux équipes concordent", tr_spot_sub: "Le bilan à domicile de l'équipe qui reçoit et le bilan à l'extérieur du visiteur vont dans le même sens (3 prochains jours).", tr_teams: "Toutes les équipes", tr_search: "Chercher une équipe…",
+      tr_lg_avg: "moy. champ.", tr_model: "modèle", tr_home_g: "matchs à domicile", tr_away_g: "matchs à l'extérieur", tr_all: "tous les matchs", tr_home: "à domicile", tr_away: "à l'extérieur", tr_last10: "10 derniers",
+      tr_big: "Lourdes défaites", tr_last: "Derniers matchs", tr_none: "Aucune tendance assez forte (il faut 80 %+ sur 6+ matchs).", tr_rec: "V-N-D", tr_rec2: "V-D", tr_avg: "moy. pour / contre",
+      tr_win: "Victoire", tr_loss: "Défaite", tr_no_loss: "Pas de défaite", tr_no_win: "Pas de victoire", tr_o15: "Plus de 1,5 but", tr_o25: "Plus de 2,5 buts", tr_u25: "Moins de 2,5 buts", tr_u35: "Moins de 3,5 buts", tr_u45: "Moins de 4,5 buts", tr_u55: "Moins de 5,5 buts",
+      tr_btts: "Les deux équipes marquent", tr_no_btts: "Pas les deux qui marquent", tr_scored: "A marqué", tr_conceded: "A encaissé", tr_no_lose3: "Pas de défaite par 3+ buts", tr_no_win3: "Pas de victoire par 3+ buts", tr_ht_goal: "But avant la mi-temps",
+      tr_o35: "Plus de 3,5 buts", tr_o45: "Plus de 4,5 buts", tr_o55: "Plus de 5,5 buts", tr_u65: "Moins de 6,5 buts", tr_u75: "Moins de 7,5 buts", tr_scored2: "2+ buts marqués", tr_scored3: "3+ buts marqués", tr_allowed2: "2+ buts encaissés", tr_allowed3: "3+ buts encaissés",
+      tr_no_lose2: "Pas de défaite par 2+ buts", tr_no_win2: "Pas de victoire par 2+ buts", tr_reg_decided: "Décidé en temps réglementaire",
+      tr_o210: "Plus de 210,5 points", tr_o220: "Plus de 220,5 points", tr_u230: "Moins de 230,5 points", tr_u240: "Moins de 240,5 points", tr_pts105: "105+ points marqués", tr_pts115: "115+ points marqués", tr_allowed105: "105+ points encaissés", tr_allowed115: "115+ points encaissés",
+      tr_no_lose10: "Pas de défaite par 10+ pts", tr_no_win10: "Pas de victoire par 10+ pts",
       nav_home: "Accueil", nav_today: "Matchs", nav_coupons: "Coupons", nav_record: "Bilan", nav_tables: "Classements",
       live: "DONNÉES & ALGORITHMES",
       hero1: "Arrêtez de deviner,", hero2: "pariez avec les données.",
@@ -661,6 +681,61 @@
     }
   }
 
+
+  // ------------------------------------------------------------------ trends
+  const TR_MIRROR = { win: "loss", no_loss: "no_win", no_win: "no_loss", scored: "conceded", conceded: "scored", no_lose3: "no_win3", no_win3: "no_lose3",
+    no_lose2: "no_win2", no_win2: "no_lose2", no_lose10: "no_win10", no_win10: "no_lose10", scored2: "allowed2", allowed2: "scored2", scored3: "allowed3",
+    pts105: "allowed105", pts115: "allowed115", allowed105: "pts105" };
+  const frac = (x) => `<b class="mono">${x[0]}/${x[1]}</b>`;
+  function spotCard(s) {
+    const trs = s.trends.map((x) => {
+      const sided = x.key in TR_MIRROR;
+      const title = sided ? `${esc(s.home)} · ${t("tr_" + x.key)}` : t("tr_" + x.key);
+      const line = sided
+        ? `${esc(short(s.home))} ${t("tr_home")}: ${t("tr_" + x.key).toLowerCase()} ${frac(x.home)} · ${esc(short(s.away))} ${t("tr_away")}: ${t("tr_" + TR_MIRROR[x.key]).toLowerCase()} ${frac(x.away)}`
+        : `${esc(short(s.home))} ${t("tr_home_g")} ${frac(x.home)} · ${esc(short(s.away))} ${t("tr_away_g")} ${frac(x.away)}`;
+      return `<div class="tr-row"><div class="tr-main"><b>${title}</b><small>${line}</small></div>
+        <div class="tr-num"><b>${pct(x.rate)}</b><small>${x.base != null ? `${t("tr_lg_avg")} ${pct(x.base)}` : ""}${x.model != null ? `<br>${t("tr_model")} ${pct(x.model)}` : ""}</small></div></div>`;
+    }).join("");
+    return `<div class="panel tr-card"><div class="tr-head"><span class="sub">${SPORT_ICON[s.sport] || ""} ${esc(s.league_name || s.league)} · ${fmtDate(s.date)} ${esc(s.time || "")}</span>
+      <h3>${esc(s.home)} <span class="sub">vs</span> ${esc(s.away)}</h3></div>${trs}</div>`;
+  }
+  function teamCard(tm) {
+    const sm = tm.summary;
+    const scope = { all: t("tr_all"), home: t("tr_home"), away: t("tr_away"), last10: t("tr_last10") };
+    const rec = tm.sport === "soccer" ? `${sm.w}-${sm.d}-${sm.l}` : `${sm.w}-${sm.l}`;
+    const pats = tm.patterns.length ? tm.patterns.map((p) => `<div class="tr-row"><div class="tr-main"><b>${t("tr_" + p.key)}</b><small>${scope[p.scope]} · ${frac([p.hit, p.n])}</small></div>
+      <div class="tr-num"><b>${pct(p.rate)}</b><small>${t("tr_lg_avg")} ${pct(p.base)}</small></div></div>`).join("") : `<p class="sub">${t("tr_none")}</p>`;
+    const games = (arr) => `<table class="cmp"><tbody>${arr.map((g) => `<tr><td>${fmtDate(g.date, { day: "2-digit", month: "2-digit" })}</td><td>${g.venue === "home" ? "vs" : "@"} ${esc(g.opp)}</td><td class="mono"><b>${esc(g.score)}${g.ot ? " OT" : ""}</b></td></tr>`).join("")}</tbody></table>`;
+    return `<details class="acc tr-team" data-name="${esc(tm.team.toLowerCase())}"><summary>${crest(tm.team)}<span class="mname">${esc(tm.team)}</span>
+        <span class="sub">${t(tm.sport === "soccer" ? "tr_rec" : "tr_rec2")} ${rec}</span>${formChips(sm.form)}</summary>
+      <div class="tr-body"><p class="sub">${esc(tm.league_name)} · ${sm.games} ${t("matches").toLowerCase()} · ${t("tr_avg")} ${sm.gf} / ${sm.ga}</p>
+        ${pats}
+        ${tm.big_losses.length ? `<h4>${t("tr_big")}</h4>${games(tm.big_losses)}` : ""}
+        <h4>${t("tr_last")}</h4>${games(tm.last)}</div></details>`;
+  }
+  function viewTrends() {
+    const T = DATA.trends;
+    if (!T || !T.teams) return `<section><div class="section-head"><h2>${t("trends")}</h2></div><div class="empty">–</div></section>`;
+    const TS = ["soccer", "basketball", "hockey"];
+    const sp = TS.includes(state.trsport) ? state.trsport : "soccer";
+    const teams = Object.values(T.teams).filter((x) => x.sport === sp);
+    const leagues = [...new Set(teams.map((x) => x.league))];
+    const lg = leagues.includes(state.trlg) ? state.trlg : leagues[0];
+    const spot = (T.spotlight || []).filter((x) => x.sport === sp);
+    const f = (group, val, label) => `<button class="filter ${(group === "trsport" ? sp : lg) === val ? "on" : ""}" data-f="${group}" data-v="${esc(val)}">${label}</button>`;
+    const list = teams.filter((x) => x.league === lg).sort((a, b) => b.patterns.length - a.patterns.length || a.team.localeCompare(b.team));
+    return `<section><div class="section-head"><h2>${t("trends")}</h2></div>
+        <p class="sub tr-intro">${t("tr_intro")}</p>
+        <div class="filters">${TS.map((s) => f("trsport", s, `${SPORT_ICON[s]} ${t("s_" + s)}`)).join("")}</div></section>
+      <section><div class="section-head"><h2>${t("tr_spot")}</h2></div><p class="sub" style="margin:-6px 0 12px">${t("tr_spot_sub")}</p>
+        ${spot.length ? `<div class="grid">${spot.map(spotCard).join("")}</div>` : `<div class="empty">${t("no_matches")}</div>`}</section>
+      <section><div class="section-head"><h2>${t("tr_teams")}</h2></div>
+        ${leagues.length > 1 ? `<div class="filters">${leagues.map((l) => f("trlg", l, esc(teams.find((x) => x.league === l).league_name))).join("")}</div>` : ""}
+        <input class="tr-search" id="trSearch" type="search" placeholder="${t("tr_search")}" autocomplete="off">
+        <div class="tr-list">${list.map(teamCard).join("")}</div></section>`;
+  }
+
   // ------------------------------------------------------------------ router
   function render() {
     const route = location.hash.replace(/^#\/?/, "");
@@ -674,6 +749,7 @@
       case "coupons": html = viewCoupons(); break;
       case "record": html = viewRecord(); break;
       case "tables": html = viewTables(); break;
+      case "trends": html = viewTrends(); break;
       default: html = viewHome(); nav = "home";
     }
     app.innerHTML = html;
@@ -697,12 +773,21 @@
     try { localStorage.setItem("ps_lang", lang); } catch {}
     render();
   });
+  document.addEventListener("input", (e) => {
+    if (e.target.id !== "trSearch") return;
+    const q = e.target.value.trim().toLowerCase();
+    if (q) {  // search every team of the chosen sport, not only the open league
+      const sp = ["soccer", "basketball", "hockey"].includes(state.trsport) ? state.trsport : "soccer";
+      const hits = Object.values(DATA.trends.teams).filter((x) => x.sport === sp && x.team.toLowerCase().includes(q)).slice(0, 40);
+      $(".tr-list").innerHTML = hits.map(teamCard).join("") || `<div class="empty">–</div>`;
+    } else render();
+  });
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
   (async () => {
     const empty = { meta: { date: new Date().toISOString().slice(0, 10), generated_at: new Date().toISOString(), leagues: {}, record: {} }, matches: [], coupons: [] };
-    [DATA.pred, DATA.history, DATA.tables, DATA.results, DATA.backtest] = await Promise.all([
-      load("predictions", empty), load("history", {}), load("tables", {}), load("results", []), load("backtest", null),
+    [DATA.pred, DATA.history, DATA.tables, DATA.results, DATA.backtest, DATA.trends] = await Promise.all([
+      load("predictions", empty), load("history", {}), load("tables", {}), load("results", []), load("backtest", null), load("trends", null),
     ]);
     applySettled();
     render();
