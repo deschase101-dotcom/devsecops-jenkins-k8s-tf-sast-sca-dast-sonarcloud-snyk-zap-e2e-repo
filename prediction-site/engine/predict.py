@@ -138,6 +138,9 @@ def rows_to_matches(text: str, code: str) -> list[dict]:
              "home": h, "away": a, "odds": odds_from_row(row)}
         if hg.strip().isdigit() and ag.strip().isdigit():
             m["hg"], m["ag"] = int(hg), int(ag)
+            hh, ha = row.get("HTHG", ""), row.get("HTAG", "")
+            if hh.strip().isdigit() and ha.strip().isdigit():
+                m["hthg"], m["htag"] = int(hh), int(ha)
         out.append(m)
     return out
 
@@ -780,6 +783,9 @@ def backtest(results: dict[str, list[dict]], today: dt.date) -> dict:
 
 
 # --------------------------------------------------------------------------- #
+SPORT_OF = {"nba": "basketball", "nhl": "hockey"}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--demo", action="store_true", help="use offline synthetic data")
@@ -911,6 +917,17 @@ def main() -> None:
     dump("history.json", history)
     dump("tables.json", tables)
     dump("results.json", recent[:200])
+    try:  # team trends (patterns repeated this season) for soccer, NBA and NHL
+        import trends
+        other_games = {}
+        if not args.demo:
+            import other_sports as osp
+            other_games = {SPORT_OF.get(k, k): g for k, g in osp.LAST_GAMES.items()}
+        tr = trends.build(results, other_games, preds, today, {c: LEAGUES[c][1] for c in results if c in LEAGUES})
+        dump("trends.json", tr)
+        print(f"  trends: {len(tr['teams'])} teams, {len(tr['spotlight'])} upcoming matches with matching trends")
+    except Exception as e:  # noqa: BLE001  trends are extra; never block the predictions
+        print(f"  ! trends failed: {e}", file=sys.stderr)
 
     if not args.no_backtest:
         print("  running walk-forward backtest…")

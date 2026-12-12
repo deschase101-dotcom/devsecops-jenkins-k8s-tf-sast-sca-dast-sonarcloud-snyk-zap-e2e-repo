@@ -32,6 +32,7 @@ SPORTS = {
     "nba": {"path": "basketball/nba", "sport": "basketball", "name": "NBA", "country": "USA"},
     "nhl": {"path": "hockey/nhl", "sport": "hockey", "name": "NHL", "country": "USA / Canada"},
 }
+LAST_GAMES: dict[str, list[dict]] = {}  # finished games per sport, read by trends.py
 TENNIS = {"atp": "tennis/atp", "wta": "tennis/wta"}
 
 
@@ -602,6 +603,7 @@ def run_team_sport(key: str, today: dt.date, cache_dir: str) -> tuple:
         games = parse_team_games(fetch_days(cfg["path"], days, today, cache_dir), key)
     finals = [g for g in games if g["final"]]
     print(f"  {cfg['name']}: {len(finals)} results")
+    LAST_GAMES[key] = [{**g, "league": key} for g in finals]
     if key == "nba":
         R = Ratings(games, today, "hs", "as", half_life=90)
     else:
